@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Aven & Mira's Story</title>
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+        
+        /* Base styles */
+        body {
+            font-family: 'Comic Neue', cursive;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Background for the page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem; /* Add some padding for smaller screens */
+            box-sizing: border-box;
+        }
+
+        /* Container for the slideshow */
+        .slideshow-container {
+            /* Original dimensions */
+            width: 1280px; 
+            max-width: 100%; /* Make it responsive */
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            /* Default background from slides */
+            background: linear-gradient(135deg, #FFF44F 0%, #90EE90 100%); 
+        }
+
+        .slide-wrapper {
+            /* Wrapper for each slide's content */
+        }
+
+        .slide-wrapper.hidden {
+            display: none;
+        }
+
+        /* Common slide styles from files */
+        .slide {
+            width: 100%; /* Changed from 1280px to be responsive */
+            min-height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #FFF44F 0%, #90EE90 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem; /* p-8 */
+            box-sizing: border-box;
+        }
+        
+        .title-text {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle-text {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-box {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation Buttons */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background-color: rgba(107, 33, 168, 0.8); /* purple-800 with opacity */
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            width: 3.5rem; /* w-14 */
+            height: 3.5rem; /* h-14 */
+            font-size: 1.875rem; /* text-3xl */
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background-color: rgba(126, 34, 206, 1); /* purple-700 */
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        #prev-btn {
+            left: 1.5rem;
+        }
+
+        #next-btn {
+            right: 1.5rem;
+        }
+
+        /* Page Counter */
+        #page-counter {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        /* --- ALL ANIMATIONS (Consolidated) --- */
+
+        /* float (page 1, 2, 3, 5, 6, 7) */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* spin (page 1, 2, 3, 5, 6, 7, 8, 9) */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* antenna-wave (page 2) */
+        @keyframes antenna-wave {
+            0% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(-10deg); }
+        }
+        
+        /* sparkle (page 3, 4) */
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* blink-animation (page 4) */
+        @keyframes blink-animation {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* payment-animation (page 4) */
+        @keyframes payment-animation {
+            0% { transform: translateX(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(200px); opacity: 0; }
+        }
+
+        /* float-up (page 9) */
+        @keyframes float-up {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* pulse (page 8, 9) */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* fall (page 9) */
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(720px) rotate(360deg); }
+        }
+        
+        /* twinkle (page 7) */
+        @keyframes twinkle {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        
+        /* glow (page 7) */
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+            100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        }
+        
+        /* teach (page 8) */
+        @keyframes teach {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        /* check-pulse (page 6) */
+        @keyframes check-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* move-side (page 6) */
+        @keyframes move-side {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0px); }
+        }
+
+        /* --- STYLES FROM INDIVIDUAL FILES --- */
+        
+        /* Page 1 Specific */
+        .robot-container {
+            animation: float 3s ease-in-out infinite;
+        }
+        .coin {
+            position: absolute;
+            animation: spin 5s linear infinite;
+        }
+        
+        /* Page 2 Specific */
+        .robot-body {
+            background: #CBC3E3;
+            border-radius: 15px;
+            position: relative;
+        }
+        .robot-head {
+            background: #FFB347;
+            border-radius: 50%;
+            position: relative;
+        }
+        .robot-eye {
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+        .robot-pupil {
+            background: #5D4037;
+            border-radius: 50%;
+            position: relative;
+        }
+        .robot-antenna {
+            position: absolute;
+            width: 5px;
+            height: 30px;
+            background: #FF5733;
+            transform-origin: bottom;
+            animation: antenna-wave 2s ease-in-out infinite;
+        }
+        .robot-antenna-left {
+            left: 30%;
+            animation-delay: 0.2s;
+        }
+        .robot-antenna-right {
+            left: 60%;
+            animation-delay: 0.5s;
+        }
+        
+        /* Page 3 Specific */
+        .piggy-bank-container {
+            animation: float 3s ease-in-out infinite;
+        }
+        .magic-sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        /* Page 4 Specific */
+        .piggy-bank {
+            animation: float 3s ease-in-out infinite;
+        }
+        .blink {
+            animation: blink-animation 1s infinite;
+        }
+        .payment-flow {
+            position: absolute;
+            animation: payment-animation 3s infinite;
+        }
+
+        /* Page 5 Specific */
+        .mira-image {
+            animation: float 3s ease-in-out infinite;
+        }
+        .checkers {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                #FF5733,
+                #FF5733 10px,
+                #FFB347 10px,
+                #FFB347 20px
+            );
+            margin-right: 10px;
+        }
+
+        /* Page 6 Specific */
+        .mira-container {
+            animation: float 3s ease-in-out infinite;
+        }
+        .check-animation {
+            animation: check-pulse 2s ease-in-out infinite;
+        }
+        /* Scoping robot-container animation for slide 6 */
+        .slide-wrapper[data-slide-id="6"] .robot-container {
+            animation: move-side 4s ease-in-out infinite;
+        }
+        .smart-friend {
+            transition: all 0.3s ease;
+        }
+        .smart-friend:hover {
+            transform: scale(1.1);
+        }
+
+        /* Page 7 Specific */
+        .star-container {
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        /* Scoping robot-container animation for slide 7 */
+        .slide-wrapper[data-slide-id="7"] .robot-container {
+            animation: float 3s ease-in-out infinite;
+        }
+        .gold-star {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+        .approval-box {
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .approval-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .friend-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 10px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .friend-circle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Page 8 Specific */
+        .mira-teaching {
+            animation: teach 3s ease-in-out infinite;
+        }
+        .checkmark-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Page 9 Specific */
+        .team-card {
+            transition: all 0.3s ease;
+            animation: float-up 3s ease-in-out infinite;
+        }
+        .team-card:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+        .plus-sign {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            animation: fall 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- This container holds all slides and navigation -->
+    <div class="slideshow-container">
+
+        <!-- Slide 1: Content from page_1.html -->
+        <div class="slide-wrapper" data-slide-id="1">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-2">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Meet Aven &amp; Mira</h1>
+                <h2 class="title-text text-5xl font-bold text-green-700">The Friendly Robot Helper and His Smart Teacher!</h2>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-center items-center w-full">
+                <div class="robot-container relative w-1/2 flex justify-center">
+                <img alt="Aven the Robot" class="h-88 object-contain" src="https://static-us-img.skywork.ai/prod/user/head_picture/1989740384116920320_rsz_1whatsapp_image_2025-11-15_at_224646_01ce2ca5.jpg?image_process=quality,q_90/resize,w_1280/format,webp" data-sk-edited="" style="object-fit: cover;"/>
+                <div class="absolute -bottom-5 right-0 bg-blue-100 rounded-full p-3 shadow-lg">
+                <img alt="x402 Piggy Bank" class="h-24 object-contain" src="https://picture-search.skywork.ai/aippt/image/sheet/b205101b91721e2e3dac79c43c7cb984.jpg" data-sk-source-id="1989733744729997312" data-sk-source-container="img" data-sk-source-url="https://www.amazon.com/Laebuild-Piggy-Bank-Kids-Unbreakable/dp/B0CS2MZZRM" sk-source-uniq-id="sk-source-tag-43"/>
+                </div>
+                </div>
+                </div>
+                <!-- Subtitle Section -->
+                <div class="bg-white bg-opacity-70 rounded-xl p-4 shadow-lg w-3/4 text-center mb-2">
+                <p class="subtitle-text text-3xl text-purple-800 font-bold">
+                                Aven is a friendly robot helper who uses his magic piggy bank (x402) to buy things online!
+                            </p>
+                <p class="subtitle-text text-2xl text-green-700 mt-1">
+                                Mira makes sure Aven is always honest and smart!
+                            </p>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-2">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-calendar-alt mr-2"></i> Report Date: 2025-11-16
+                            </div>
+                <div class="text-xl text-green-700 font-bold">
+                <i class="fas fa-hashtag mr-2"></i> #AvenRobot #SmartHelper
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Content from page_2.html -->
+        <div class="slide-wrapper hidden" data-slide-id="2">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">What is Aven?</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Robot representation -->
+                <div class="w-1/2 flex justify-center items-center">
+                <div class="robot-container">
+                <!-- Robot Body -->
+                <div class="robot-body w-64 h-64 flex justify-center items-center">
+                <!-- Arms -->
+                <div class="absolute left-0 top-1/4 w-12 h-40 bg-purple-300 rounded-l-full"></div>
+                <div class="absolute right-0 top-1/4 w-12 h-40 bg-purple-300 rounded-r-full"></div>
+                <!-- Wheels -->
+                <div class="absolute bottom-0 w-full flex justify-around">
+                <div class="w-16 h-16 bg-gray-700 rounded-full flex justify-center items-center">
+                <div class="w-10 h-10 bg-gray-900 rounded-full"></div>
+                </div>
+                <div class="w-16 h-16 bg-gray-700 rounded-full flex justify-center items-center">
+                <div class="w-10 h-10 bg-gray-900 rounded-full"></div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Right side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">Aven is a friendly robot helper!</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-robot text-yellow-500 text-4xl mr-4"></i>
+                                            Aven is like a super friendly robot friend
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-shopping-cart text-yellow-500 text-4xl mr-4"></i>
+                                            It can buy your favorite toys and snacks
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-magic text-yellow-500 text-4xl mr-4"></i>
+                                            Aven does all the shopping by itself!
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-robot mr-2"></i> Aven Robot Helper
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 2 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Content from page_3.html -->
+        <div class="slide-wrapper hidden" data-slide-id="3">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Magic sparkles around the piggy bank -->
+                <div class="magic-sparkle text-yellow-300 text-2xl" style="top: 35%; left: 40%; animation-delay: 0s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <div class="magic-sparkle text-yellow-300 text-2xl" style="top: 45%; left: 50%; animation-delay: 0.5s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <div class="magic-sparkle text-yellow-300 text-2xl" style="top: 55%; left: 45%; animation-delay: 1s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <div class="magic-sparkle text-yellow-300 text-2xl" style="top: 40%; left: 55%; animation-delay: 1.5s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Aven&#39;s Magic Piggy Bank (x402)</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">What is x402?</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-magic text-yellow-500 text-4xl mr-4"></i>
+                                            x402 is a special magic piggy bank
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-robot text-yellow-500 text-4xl mr-4"></i>
+                                            It helps Aven pay for things all by itself
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-bolt text-yellow-500 text-4xl mr-4"></i>
+                                            Money goes super fast, like magic!
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Right side - Piggy Bank Image -->
+                <div class="w-1/2 flex justify-center items-center">
+                <div class="piggy-bank-container relative">
+                <img alt="Aven&#39;s Magic Piggy Bank" class="h-96 object-contain rounded-xl shadow-2xl" src="https://picture-search.skywork.ai/aippt/image/sheet/b205101b91721e2e3dac79c43c7cb984.jpg" data-sk-source-container="img" data-sk-source-url="https://www.amazon.com/Laebuild-Piggy-Bank-Kids-Unbreakable/dp/B0CS2MZZRM" data-sk-source-id="1989733744717414409"/>
+                <div class="absolute -bottom-5 right-0 bg-blue-100 rounded-full p-3 shadow-lg">
+                <div class="text-2xl font-bold text-blue-800">x402</div>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-piggy-bank mr-2"></i> Aven&#39;s Magic Money
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 3 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Content from page_4.html -->
+        <div class="slide-wrapper hidden" data-slide-id="4">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="magic-sparkle text-yellow-400 text-3xl" style="top: 20%; left: 15%; animation-delay: 0.5s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <div class="magic-sparkle text-yellow-400 text-2xl" style="top: 30%; right: 25%; animation-delay: 1s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <div class="magic-sparkle text-yellow-400 text-4xl" style="bottom: 25%; left: 30%; animation-delay: 1.5s;">
+                <i class="fas fa-star"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">How x402 Works Like Magic</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">Aven&#39;s Magic Piggy Bank!</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-magic text-yellow-500 text-4xl mr-4"></i>
+                                            x402 is super fast, like a blink of an eye!
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-coins text-yellow-500 text-4xl mr-4"></i>
+                                            It can pay for very tiny things, like one penny!
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-robot text-yellow-500 text-4xl mr-4"></i>
+                                            Aven can use it all by itself, no grown-up help needed!
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Right side - Piggy Bank Image -->
+                <div class="w-1/2 flex justify-center items-center">
+                <div class="relative piggy-bank">
+                <img alt="x402 Piggy Bank" class="h-96 object-contain rounded-xl shadow-2xl" src="https://picture-search.skywork.ai/aippt/image/sheet/71483e3598e9d60a61d63e202b642868.jpg" data-sk-source-container="img" data-sk-source-url="https://www.amazon.com/Adevena-Electronic-Password-Cartoon-Perfect/dp/B08M5CB9B1" data-sk-source-id="1989733744725803010"/>
+                <!-- Payment animation -->
+                <div class="payment-flow top-1/2 left-0">
+                <div class="flex items-center">
+                <i class="fas fa-coins text-yellow-400 text-2xl"></i>
+                <i class="fas fa-arrow-right text-red-500 text-2xl mx-2"></i>
+                <i class="fas fa-shopping-cart text-blue-500 text-2xl"></i>
+                </div>
+                </div>
+                <!-- Magic spell -->
+                <div class="absolute -bottom-5 right-0 bg-purple-100 rounded-full p-3 shadow-lg">
+                <div class="text-2xl font-bold text-purple-800 blink">
+                <i class="fas fa-wand-magic-sparkles mr-2"></i> 
+                                            Abra cadabra!
+                                        </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-piggy-bank mr-2"></i> x402 Magic Piggy Bank
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 4 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Content from page_5.html -->
+        <div class="slide-wrapper hidden" data-slide-id="5">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Meet Mira</h1>
+                <h2 class="title-text text-5xl font-bold text-green-700">The Super Smart Teacher!</h2>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-purple-800 mb-4">Mira is like a super-smart teacher!</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-green-700 font-bold">
+                <i class="fas fa-chalkboard-teacher text-yellow-500 text-4xl mr-4"></i>
+                                            Mira teaches Aven how to be good with money
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-green-700 font-bold">
+                <i class="fas fa-search text-yellow-500 text-4xl mr-4"></i>
+                                            She checks Aven&#39;s work to make sure it&#39;s correct
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-green-700 font-bold">
+                <i class="fas fa-award text-yellow-500 text-4xl mr-4"></i>
+                                            Mira gives Aven a gold star when things are fair!
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Right side - Mira Image -->
+                <div class="w-1/2 flex justify-center items-center">
+                <div class="relative">
+                <div class="absolute -top-10 -right-10 bg-yellow-300 rounded-full p-3 shadow-lg transform rotate-12">
+                <div class="checkers"></div>
+                </div>
+                <img alt="Mira, the super smart teacher" class="mira-image h-96 object-contain rounded-xl shadow-2xl border-8 border-white" src="https://static-us-img.skywork.ai/prod/user/head_picture/1989740887949045760_Generated Image November 15, 2025 - 10_43PM.png?image_process=quality,q_90/resize,w_1280/format,webp" data-sk-edited="" style="object-fit: cover;"/>
+                <div class="absolute -bottom-5 -left-5 bg-blue-100 rounded-full p-3 shadow-lg transform -rotate-12">
+                <i class="fas fa-book-open text-purple-800 text-4xl"></i>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-chalkboard-teacher mr-2"></i> Mira Network Trust API
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 5 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Content from page_6.html -->
+        <div class="slide-wrapper hidden" data-slide-id="6">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">How Mira Keeps Aven Safe</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Mira image and explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-center pr-4">
+                <div class="mira-container mb-6">
+                <img alt="Mira" class="h-80 object-contain" src="https://static-us-img.skywork.ai/prod/user/head_picture/1989740808823500800_Generated Image November 15, 2025 - 10_43PM.png?image_process=quality,q_90/resize,w_1280/format,webp" data-sk-edited="" style="object-fit: cover;"/>
+                </div>
+                <div class="bg-white bg-opacity-80 rounded-xl p-4 shadow-lg w-full">
+                <h2 class="text-3xl font-bold text-green-700 mb-2">Mira is like a super-smart teacher!</h2>
+                <p class="text-2xl text-purple-800 font-bold">
+                                        Mira makes sure Aven is always honest and smart when spending money!
+                                    </p>
+                </div>
+                </div>
+                <!-- Right side - Explanation steps -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-6">How Mira Keeps Aven Safe:</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-search text-yellow-500 text-4xl mr-4"></i>
+                                            Mira checks what Aven wants to buy
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-question-circle text-yellow-500 text-4xl mr-4"></i>
+                                            Mira asks other smart AI friends if Aven is doing the right thing
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-thumbs-up text-yellow-500 text-4xl mr-4"></i>
+                                            If everyone agrees, Mira gives Aven a &#39;gold star&#39; to go ahead
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                </div>
+                <!-- Footer with robot and friends -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="robot-container flex items-center">
+                <div class="bg-purple-300 rounded-full w-16 h-16 flex justify-center items-center mr-2">
+                <i class="fas fa-robot text-purple-800 text-3xl"></i>
+                </div>
+                <div class="bg-blue-200 rounded-full w-12 h-12 flex justify-center items-center mr-2">
+                <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                </div>
+                <div class="bg-blue-200 rounded-full w-12 h-12 flex justify-center items-center mr-2">
+                <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                </div>
+                <div class="bg-blue-200 rounded-full w-12 h-12 flex justify-center items-center">
+                <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                </div>
+                </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 6 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Content from page_7.html -->
+        <div class="slide-wrapper hidden" data-slide-id="7">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-2">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Getting the Gold Star</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-5 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-3">When Mira Says &#34;Go Ahead!&#34;</h2>
+                <ul class="space-y-4">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-check-circle text-green-500 text-4xl mr-4"></i>
+                                            When all the smart friends agree Aven&#39;s plan is good
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-star text-yellow-500 text-4xl mr-4"></i>
+                                            Mira gives Aven a special gold star
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-paper-plane text-blue-500 text-4xl mr-4"></i>
+                                            The gold star means &#34;Go ahead and do it!&#34;
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Right side - Visual representation -->
+                <div class="w-1/2 flex flex-col justify-center items-center">
+                <!-- Gold Star -->
+                <div class="star-container gold-star text-center mb-6">
+                <i class="fas fa-star text-9xl"></i>
+                </div>
+                <!-- Smart Friends Circle -->
+                <div class="flex justify-center items-center mb-6">
+                <div class="friend-circle bg-blue-200">
+                <i class="fas fa-robot text-blue-500 text-2xl"></i>
+                </div>
+                <div class="friend-circle bg-green-200">
+                <i class="fas fa-brain text-green-500 text-2xl"></i>
+                </div>
+                <div class="friend-circle bg-purple-200">
+                <i class="fas fa-microchip text-purple-500 text-2xl"></i>
+                </div>
+                <div class="friend-circle bg-red-200">
+                <i class="fas fa-cogs text-red-500 text-2xl"></i>
+                </div>
+                </div>
+                <!-- Mira with Gold Star -->
+                <div class="robot-container relative">
+                <div class="bg-purple-300 w-32 h-32 rounded-full flex justify-center items-center">
+                <i class="fas fa-user-tie text-purple-800 text-5xl"></i>
+                </div>
+                <div class="absolute -top-4 -right-4 bg-yellow-400 w-16 h-16 rounded-full flex justify-center items-center transform rotate-12">
+                <i class="fas fa-star text-yellow-600 text-2xl"></i>
+                </div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 ml-20">
+                <i class="fas fa-long-arrow-alt-right text-4xl text-green-700"></i>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-star mr-2"></i> Gold Star Approval
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 7 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Content from page_8.html -->
+        <div class="slide-wrapper hidden" data-slide-id="8">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Why Aven Needs Mira</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-between w-full">
+                <!-- Left side - Explanation -->
+                <div class="w-1/2 flex flex-col justify-center items-start pl-8">
+                <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-full">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">Why Mira is Aven&#39;s Friend!</h2>
+                <ul class="space-y-6">
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-shield-alt text-yellow-500 text-4xl mr-4"></i>
+                                            Mira makes Aven always honest and trustworthy
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-shopping-basket text-yellow-500 text-4xl mr-4"></i>
+                                            Mira helps Aven buy the right things at the right price
+                                        </li>
+                <li class="feature-box flex items-center text-3xl text-purple-800 font-bold">
+                <i class="fas fa-check-circle text-yellow-500 text-4xl mr-4"></i>
+                                            Mira asks other smart friends if Aven is doing well
+                                        </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Right side - Visual representation -->
+                <div class="w-1/2 flex justify-center items-center">
+                <div class="relative">
+                <!-- Image of Aven -->
+                <div class="absolute bottom-0 right-0">
+                <img alt="Aven the Robot" class="h-80 object-contain" src="https://picture-search.skywork.ai/aippt/image/sheet/9eac6a99151750615746688dddec62f3.jpg" data-sk-source-container="img" data-sk-source-url="https://dot.la/drone-los-angeles-aviation-boom-2645877239.html" data-sk-source-id="1989733744746774538"/>
+                </div>
+                <!-- Mira teaching Aven -->
+                <div class="mira-teaching absolute top-0 left-0">
+                <div class="bg-blue-100 rounded-xl p-4 shadow-lg border-4 border-blue-400">
+                <div class="flex items-center">
+                <div class="w-16 h-16 bg-purple-300 rounded-full flex justify-center items-center mr-4">
+                <i class="fas fa-book text-purple-800 text-3xl"></i>
+                </div>
+                <div>
+                <h3 class="text-2xl font-bold text-purple-800">Mira says:</h3>
+                <p class="text-xl text-green-700">Let&#39;s check if that&#39;s the right toy!</p>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Checkmark verification -->
+                <div class="absolute bottom-10 left-10">
+                <div class="w-20 h-20 bg-yellow-400 rounded-full flex justify-center items-center checkmark-animation shadow-lg">
+                <i class="fas fa-check text-green-700 text-4xl"></i>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-shield-alt mr-2"></i> Mira Network Trust API
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 8 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Content from page_9.html -->
+        <div class="slide-wrapper hidden" data-slide-id="9">
+            <div class="slide">
+                <!-- Background decorative elements -->
+                <div class="coin text-yellow-400 text-4xl" style="top: 15%; left: 10%;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-3xl" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <div class="coin text-yellow-400 text-5xl" style="bottom: 20%; left: 20%; animation-delay: 2s;">
+                <i class="fas fa-coins"></i>
+                </div>
+                <!-- Confetti animation -->
+                <div class="confetti bg-yellow-400" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="confetti bg-green-400" style="left: 20%; animation-delay: 1s;"></div>
+                <div class="confetti bg-purple-400" style="left: 30%; animation-delay: 2s;"></div>
+                <div class="confetti bg-red-400" style="left: 40%; animation-delay: 3s;"></div>
+                <div class="confetti bg-blue-400" style="left: 50%; animation-delay: 4s;"></div>
+                <div class="confetti bg-yellow-400" style="left: 60%; animation-delay: 5s;"></div>
+                <div class="confetti bg-green-400" style="left: 70%; animation-delay: 6s;"></div>
+                <div class="confetti bg-purple-400" style="left: 80%; animation-delay: 7s;"></div>
+                <div class="confetti bg-red-400" style="left: 90%; animation-delay: 8s;"></div>
+                <!-- Title Section -->
+                <div class="w-full text-center mb-4">
+                <h1 class="title-text text-6xl font-bold text-purple-800 mb-2">Aven + Mira = Perfect Team!</h1>
+                </div>
+                <!-- Main Content Section -->
+                <div class="flex justify-center items-center w-full mb-6">
+                <!-- Aven Card -->
+                <div class="team-card bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-1/3 mx-4 text-center">
+                <div class="flex justify-center mb-4">
+                <div class="w-24 h-24 bg-green-200 rounded-full flex justify-center items-center">
+                <i class="fas fa-robot text-green-600 text-5xl"></i>
+                </div>
+                </div>
+                <h2 class="text-4xl font-bold text-green-700 mb-2">Aven</h2>
+                <ul class="text-left text-2xl text-purple-800">
+                <li class="mb-2 flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                        Friendly robot helper
+                                    </li>
+                <li class="mb-2 flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                        Uses magic x402 piggy bank
+                                    </li>
+                <li class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                        Buys things online by itself
+                                    </li>
+                </ul>
+                </div>
+                <!-- Plus Sign -->
+                <div class="plus-sign text-6xl font-bold text-purple-800 mx-4">+</div>
+                <!-- Mira Card -->
+                <div class="team-card bg-white bg-opacity-80 rounded-xl p-6 shadow-lg w-1/3 mx-4 text-center">
+                <div class="flex justify-center mb-4">
+                <div class="w-24 h-24 bg-yellow-200 rounded-full flex justify-center items-center">
+                <i class="fas fa-user-graduate text-yellow-600 text-5xl"></i>
+                </div>
+                </div>
+                <h2 class="text-4xl font-bold text-yellow-600 mb-2">Mira</h2>
+                <ul class="text-left text-2xl text-purple-800">
+                <li class="mb-2 flex items-center">
+                <i class="fas fa-check-circle text-yellow-500 mr-2"></i>
+                                        Super smart teacher
+                                    </li>
+                <li class="mb-2 flex items-center">
+                <i class="fas fa-check-circle text-yellow-500 mr-2"></i>
+                                        Checks everything Aven does
+                                    </li>
+                <li class="flex items-center">
+                <i class="fas fa-check-circle text-yellow-500 mr-2"></i>
+                                        Makes sure Aven is safe
+                                    </li>
+                </ul>
+                </div>
+                </div>
+                <!-- Bottom Section - Team Benefits -->
+                <div class="bg-white bg-opacity-70 rounded-xl p-6 shadow-lg w-3/4 text-center">
+                <h3 class="text-3xl font-bold text-purple-800 mb-4">Together, They Make a Perfect Team!</h3>
+                <div class="flex justify-around">
+                <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex justify-center items-center mb-2">
+                <i class="fas fa-shield-alt text-green-600 text-3xl"></i>
+                </div>
+                <p class="text-xl text-purple-800 font-bold">Safety</p>
+                </div>
+                <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex justify-center items-center mb-2">
+                <i class="fas fa-brain text-blue-600 text-3xl"></i>
+                </div>
+                <p class="text-xl text-purple-800 font-bold">Smartness</p>
+                </div>
+                <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex justify-center items-center mb-2">
+                <i class="fas fa-heart text-yellow-600 text-3xl"></i>
+                </div>
+                <p class="text-xl text-purple-800 font-bold">Trust</p>
+                </div>
+                <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex justify-center items-center mb-2">
+                <i class="fas fa-magic text-red-600 text-3xl"></i>
+                </div>
+                <p class="text-xl text-purple-800 font-bold">Magic</p>
+                </div>
+                </div>
+                </div>
+                <!-- Footer -->
+                <div class="w-full flex justify-between items-center mt-4">
+                <div class="text-xl text-purple-800 font-bold">
+                <i class="fas fa-robot mr-2"></i> Aven Robot Helper
+                            </div>
+                <div class="text-xl text-green-700 font-bold" style="visibility: hidden;">
+                                Page 9 of 9
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <button id="prev-btn" class="nav-button">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="next-btn" class="nav-button">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Page Counter -->
+        <div id="page-counter">1 / 9</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide-wrapper');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const pageCounter = document.getElementById('page-counter');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(slideIndex) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.add('hidden');
+                });
+
+                // Show the target slide
+                if (slides[slideIndex]) {
+                    slides[slideIndex].classList.remove('hidden');
+                }
+
+                // Update page counter
+                pageCounter.textContent = `${slideIndex + 1} / ${totalSlides}`;
+
+                // Update button states
+                prevBtn.disabled = (slideIndex === 0);
+                nextBtn.disabled = (slideIndex === totalSlides - 1);
+            }
+
+            // Event Listeners
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+
+</body>
+</html>
